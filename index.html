@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unsupervised ML — Interactive Study Hub</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F9F8F4;
+      color: #0F172A;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    .hero-mesh {
+      background: radial-gradient(circle at 85% 15%, rgba(20, 184, 166, 0.28) 0%, transparent 45%),
+                  radial-gradient(circle at 10% 90%, rgba(124, 58, 237, 0.24) 0%, transparent 45%),
+                  linear-gradient(135deg, #0F172A 0%, #111827 60%, #1E1B4B 100%);
+    }
+    .unit-card {
+      background: #FFFFFF;
+      border: 1px solid #E7E5E0;
+      border-radius: 22px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .unit-card.live:hover {
+      transform: translateY(-3px);
+      border-color: #0D9488;
+      box-shadow: 0 12px 28px -10px rgba(13, 148, 136, 0.22);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-[#111827]/95 backdrop-blur-md text-white border-b border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-teal-400 to-violet-500 flex items-center justify-center text-slate-950 font-extrabold text-xs">ML</div>
+        <div>
+          <div class="text-sm font-extrabold tracking-tight leading-none">Unsupervised ML</div>
+          <div class="text-[11px] text-teal-400 font-medium mt-0.5">Interactive Study Hub</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="hidden sm:inline-flex items-center gap-1.5 text-xs text-slate-300 bg-white/5 border border-white/10 px-3 py-1.5 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span> 1 of 4 Units Live
+        </span>
+        <a href="./unit3.html" class="px-3.5 py-1.5 rounded-xl bg-teal-400 hover:bg-teal-300 text-slate-950 text-xs font-bold transition">Open Unit 3</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Hub View -->
+  <main id="hubMainView" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-8">
+    <!-- Hero -->
+    <section class="hero-mesh text-white rounded-3xl p-7 sm:p-10 shadow-xl border border-slate-800">
+      <div class="flex flex-wrap items-center gap-2 mb-4">
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-400 text-slate-950">Interactive Course Portal</span>
+        <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-slate-200 border border-white/10">Unsupervised Machine Learning &amp; Recommendation Systems</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">Unsupervised ML</h1>
+      <p class="mt-3 text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+        Your central hub for interactive, visual-first study modules. Click any live unit below to explore beginner-to-university explanations, interactive visual labs, zero-skipped-step numericals, and 20-mark internals mock quizzes.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="./unit3.html" class="px-5 py-2.5 rounded-xl bg-teal-400 hover:bg-teal-300 text-slate-950 font-bold text-sm flex items-center gap-2 transition shadow-lg shadow-teal-500/20">Launch Unit 3 <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+        <button id="scrollRoadmapBtn" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm flex items-center gap-2 transition">
+          <i data-lucide="layers" class="w-4 h-4 text-teal-300"></i> Browse All Units
+        </button>
+      </div>
+    </section>
+
+    <!-- Units Grid -->
+    <section id="unitsSection" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-xl font-extrabold text-slate-900">Course Units</h2>
+        <div class="flex gap-1.5 bg-[#EFECE6] p-1 rounded-xl text-xs font-semibold">
+          <button id="filterAllUnits" class="px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs transition">All Units</button>
+          <button id="filterLiveUnits" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">Live Only</button>
+        </div>
+      </div>
+
+      <div id="unitsGrid" class="grid md:grid-cols-2 gap-5">
+        <!-- Unit 1 (Placeholder Ready) -->
+        <div class="unit-card p-6 opacity-80" data-status="soon">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-bold text-xs">UNIT 1</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[11px] font-semibold">Coming Soon</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-800 mt-3">Foundations &amp; Clustering</h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">
+            Upload <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-xs">unit1.html</code> to your GitHub repo and link this card when ready.
+          </p>
+        </div>
+
+        <!-- Unit 2 (Placeholder Ready) -->
+        <div class="unit-card p-6 opacity-80" data-status="soon">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-bold text-xs">UNIT 2</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[11px] font-semibold">Coming Soon</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-800 mt-3">Advanced Clustering &amp; Association</h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">
+            Upload <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-xs">unit2.html</code> to your GitHub repo and link this card when ready.
+          </p>
+        </div>
+
+        <!-- Unit 3 (LIVE) -->
+        <a href="./unit3.html" class="unit-card live block p-6 border-2 border-teal-500/40" data-status="live">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-[#111827] text-teal-300 font-bold text-xs">UNIT 3</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Interactive · Live
+            </span>
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-900 mt-3">Dimensionality Reduction</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+            High-dim data, Feature Selection vs. Extraction, MSE/RMSE/Misclassification, 8-step PCA, 12-step worked numerical, Interactive Geometric Lab &amp; 20-Mark Internals Quiz.
+          </p>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-teal-700">
+            <span>9 Modules · 20M Quiz Included</span>
+            <span class="inline-flex items-center gap-1">Open Unit 3 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+          </div>
+        </a>
+
+        <!-- Unit 4 (Placeholder Ready) -->
+        <div class="unit-card p-6 opacity-80" data-status="soon">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-bold text-xs">UNIT 4</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[11px] font-semibold">Coming Soon</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-slate-800 mt-3">Recommendation Systems</h3>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">
+            Upload <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-xs">unit4.html</code> to your GitHub repo and link this card when ready.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  
+
+  <footer class="border-t border-slate-200 bg-white py-5 mt-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-8 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Unsupervised ML · Interactive Study Hub</span>
+      <span>Built for GitHub Pages · Clean Relative Routing</span>
+    </div>
+  </footer>
+
+  <script>
+    const filterAllBtn = document.getElementById('filterAllUnits');
+    const filterLiveBtn = document.getElementById('filterLiveUnits');
+    function applyUnitFilter(mode) {
+      document.querySelectorAll('#unitsGrid > [data-status]').forEach(el => {
+        el.classList.toggle('hidden', mode === 'live' && el.dataset.status !== 'live');
+      });
+      filterAllBtn.className = mode === 'all' ? 'px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs transition' : 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+      filterLiveBtn.className = mode === 'live' ? 'px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs transition' : 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+    }
+    filterAllBtn.addEventListener('click', () => applyUnitFilter('all'));
+    filterLiveBtn.addEventListener('click', () => applyUnitFilter('live'));
+    document.getElementById('scrollRoadmapBtn').addEventListener('click', () => {
+      document.getElementById('unitsSection').scrollIntoView({ behavior: 'smooth' });
+    });
+    
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
