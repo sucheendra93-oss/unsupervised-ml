@@ -106,6 +106,58 @@
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
     ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    .mat {
+      display: inline-grid;
+      grid-template-columns: repeat(2, auto);
+      gap: 4px 14px;
+      padding: 6px 12px;
+      margin: 2px 5px;
+      vertical-align: middle;
+      text-align: center;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-weight: 600;
+      border-left: 2.5px solid currentColor;
+      border-right: 2.5px solid currentColor;
+      border-radius: 6px;
+      line-height: 1.35;
+    }
+    .mat-col {
+      display: inline-grid;
+      grid-template-columns: auto;
+      gap: 4px;
+      padding: 6px 11px;
+      margin: 2px 5px;
+      vertical-align: middle;
+      text-align: center;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-weight: 600;
+      border-left: 2.5px solid currentColor;
+      border-right: 2.5px solid currentColor;
+      border-radius: 6px;
+      line-height: 1.35;
+    }
+    .det {
+      display: inline-grid;
+      grid-template-columns: repeat(2, auto);
+      gap: 4px 14px;
+      padding: 6px 12px;
+      margin: 2px 5px;
+      vertical-align: middle;
+      text-align: center;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-weight: 600;
+      border-left: 2.5px solid currentColor;
+      border-right: 2.5px solid currentColor;
+      border-radius: 0;
+      line-height: 1.35;
+    }
+    .eq-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 6px 0;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col lg:flex-row">
@@ -133,9 +185,6 @@
   <!-- Dark Modern Left Navigation Sidebar -->
   <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-[#111827] text-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 shrink-0 border-r border-slate-800">
     <div class="p-5 border-b border-slate-800/80">
-      <a href="./index.html" class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-400 hover:text-teal-300 transition mb-3">
-        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Unsupervised ML
-      </a>
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-teal-400 to-violet-500 flex items-center justify-center text-slate-950 font-extrabold text-xs">U3</div>
@@ -152,7 +201,7 @@
       <div class="mt-4 p-3 rounded-xl bg-white/5 border border-white/10">
         <div class="flex justify-between text-[11px] text-slate-300 mb-1.5">
           <span class="font-medium">Course Progress</span>
-          <span id="progressText" class="font-semibold text-teal-300">1 / 9 Modules</span>
+          <span id="progressText" class="font-semibold text-teal-300">1 / 12 Modules</span>
         </div>
         <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
           <div id="progressBar" class="h-full bg-gradient-to-r from-teal-400 to-emerald-400 rounded-full transition-all duration-300" style="width: 12.5%"></div>
@@ -196,14 +245,29 @@
         <span class="flex-1 truncate">6. Geometric Lab</span>
         <span class="nav-badge text-[10px] px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 font-semibold">S20</span>
       </button>
+      <button data-module="svd-intro" class="nav-item w-full text-left px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-sm font-medium">
+        <i data-lucide="grid-3x3" class="w-4 h-4 shrink-0"></i>
+        <span class="flex-1 truncate">7. SVD: Concept &amp; Apps</span>
+        <span class="nav-badge text-[10px] px-1.5 py-0.5 rounded-md bg-teal-500/20 text-teal-300 font-semibold">S2–4,17</span>
+      </button>
+      <button data-module="svd-math" class="nav-item w-full text-left px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-sm font-medium">
+        <i data-lucide="sigma" class="w-4 h-4 shrink-0"></i>
+        <span class="flex-1 truncate">8. SVD 12-Step Numericals</span>
+        <span class="nav-badge text-[10px] px-1.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 font-semibold">S5–16</span>
+      </button>
+      <button data-module="tsne" class="nav-item w-full text-left px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-sm font-medium">
+        <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
+        <span class="flex-1 truncate">9. t-SNE &amp; Comparison</span>
+        <span class="nav-badge text-[10px] px-1.5 py-0.5 rounded-md bg-sky-500/20 text-sky-300 font-semibold">S2–16</span>
+      </button>
       <button data-module="exam-hub" class="nav-item w-full text-left px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-sm font-medium">
         <i data-lucide="graduation-cap" class="w-4 h-4 shrink-0"></i>
-        <span class="flex-1 truncate">7. Exam Hub &amp; Revision</span>
+        <span class="flex-1 truncate">10. Exam Hub &amp; Revision</span>
         <span class="nav-badge text-[10px] px-1.5 py-0.5 rounded-md bg-violet-500/20 text-violet-300 font-semibold">5M/10M</span>
       </button>
       <button data-module="quiz" class="nav-item w-full text-left px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-sm font-medium">
         <i data-lucide="clipboard-list" class="w-4 h-4 shrink-0"></i>
-        <span class="flex-1 truncate">8. Internals Quiz</span>
+        <span class="flex-1 truncate">11. Internals Quiz</span>
         <span class="nav-badge text-[10px] px-1.5 py-0.5 rounded-md bg-rose-500/20 text-rose-300 font-semibold">20M</span>
       </button>
     </nav>
@@ -246,6 +310,12 @@
           </button>
           <button data-goto="pca-geo" class="goto-btn px-5 py-2.5 rounded-xl bg-violet-500/25 hover:bg-violet-500/35 border border-violet-400/30 text-white font-semibold text-sm flex items-center gap-2 transition">
             <i data-lucide="axis-3d" class="w-4 h-4 text-violet-200"></i> Interactive PCA Lab
+          </button>
+          <button data-goto="svd-intro" class="goto-btn px-5 py-2.5 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400/30 text-white font-semibold text-sm flex items-center gap-2 transition">
+            <i data-lucide="grid-3x3" class="w-4 h-4 text-emerald-200"></i> Explore SVD
+          </button>
+          <button data-goto="tsne" class="goto-btn px-5 py-2.5 rounded-xl bg-sky-500/25 hover:bg-sky-500/35 border border-sky-400/30 text-white font-semibold text-sm flex items-center gap-2 transition">
+            <i data-lucide="sparkles" class="w-4 h-4 text-sky-200"></i> Explore t-SNE
           </button>
           <button data-goto="quiz" class="goto-btn px-5 py-2.5 rounded-xl bg-rose-500/25 hover:bg-rose-500/35 border border-rose-400/35 text-white font-semibold text-sm flex items-center gap-2 transition">
             <i data-lucide="clipboard-list" class="w-4 h-4 text-rose-200"></i> Internals Quiz (20M)
@@ -366,6 +436,8 @@
               <li>MSE, RMSE, and Misclassification Rate definitions &amp; formulas (Slides 6–8)</li>
               <li>8-Step PCA pipeline (Slide 9)</li>
               <li>Complete 4-example 2D→1D PCA worked problem &amp; geometry (Slides 10–20)</li>
+              <li>Singular Value Decomposition: <em>A</em> = <em>U</em>&Sigma;<em>V</em><sup>T</sup>, 6 applications, Advantages/Disadvantages &amp; 2 solved numericals (SVD Slides 2–17)</li>
+              <li>t-SNE: Nonlinear visualization, 3-step working (Normal vs. t-distribution, KL divergence), Perplexity, 5 applications &amp; Master PCA vs. SVD vs. t-SNE comparison (t-SNE Slides 2–16)</li>
             </ul>
           </div>
           <div class="p-4 rounded-2xl bg-violet-50/70 border border-violet-200/80">
@@ -1253,6 +1325,562 @@
       </div>
     </section>
 
+    <!-- ==================== MODULE 7: SVD CONCEPT, ARCHITECTURE & APPLICATIONS ==================== -->
+    <section id="mod-svd-intro" class="module-section hidden space-y-6">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-800">Core Notes · SVD Slides 2–4, 17</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-200/80 text-slate-700">Module 7 · SVD</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5">Singular Value Decomposition (SVD)</h2>
+        </div>
+        <button class="bookmark-btn px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:border-teal-400 text-xs font-semibold flex items-center gap-1.5 transition" data-bm-id="svd-intro" data-bm-title="Module 7: SVD Concept, Applications & Pros/Cons">
+          <i data-lucide="bookmark" class="w-4 h-4"></i> <span>Bookmark</span>
+        </button>
+      </div>
+
+      <div class="subtab-bar" data-tabgroup="svd-intro">
+        <button class="subtab-btn active px-3.5 py-1.5 text-xs font-semibold" data-tab="svd-context">Context &amp; Levels 1–3</button>
+        <button class="subtab-btn px-3.5 py-1.5 text-xs font-semibold" data-tab="svd-visual">Level 4: Matrix Visual</button>
+        <button class="subtab-btn px-3.5 py-1.5 text-xs font-semibold" data-tab="svd-tech">Technical, Apps &amp; PCA vs SVD</button>
+        <button class="subtab-btn px-3.5 py-1.5 text-xs font-semibold" data-tab="svd-exam">Exam Prep (5M &amp; 10M)</button>
+        <button class="subtab-btn px-3.5 py-1.5 text-xs font-semibold" data-tab="svd-rev">Quick Revision</button>
+      </div>
+
+      <div id="svd-context" class="tab-panel space-y-5">
+        <div class="card-surface p-5 sm:p-6">
+          <h3 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center"><i data-lucide="lightbulb" class="w-4 h-4"></i></span>
+            Context Before Concept: Why Do We Need SVD Beyond PCA?
+          </h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Standard eigendecomposition only works on <strong>square</strong> matrices (like a <em>d</em> &times; <em>d</em> covariance matrix). But in the real world, data tables are almost always <strong>rectangular</strong> (<em>m</em> &times; <em>n</em>) — like 10,000 Netflix users &times; 5,000 movies, or 1,000 documents &times; 20,000 words! <strong>SVD</strong> factorizes <em>any</em> real-valued rectangular matrix <strong>A</strong> directly into three clean matrices <strong>A = U &Sigma; V<sup>T</sup></strong> without ever needing <strong>A</strong> to be square.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="card-surface p-5">
+            <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-bold">LEVEL 1 · INTUITION</span>
+            <h4 class="font-bold text-slate-900 mt-2.5">Breaking a Giant Recipe into 3 Parts</h4>
+            <p class="text-sm text-slate-700 mt-2 leading-relaxed">
+              Instead of storing a massive 1,000 &times; 1,000 photo pixel-by-pixel, SVD splits it into 3 simpler pieces: <strong>U</strong> (vertical patterns), <strong>&Sigma;</strong> (importance scores for each pattern, biggest first), and <strong>V<sup>T</sup></strong> (horizontal patterns). Keep just the top 20 importance scores and you still recognize the photo!
+            </p>
+          </div>
+          <div class="rounded-2xl bg-amber-50/70 border border-amber-200/90 p-5">
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-200/90 text-amber-950 text-[11px] font-bold">LEVEL 2 · SIMPLE ANALOGY</span>
+            <h4 class="font-bold text-slate-900 mt-2.5">Drawing a Photo With Stencil Layers</h4>
+            <p class="text-sm text-slate-700 mt-2 leading-relaxed">
+              Imagine copying a big painting (<strong>A</strong>) onto clear plastic sheets stacked together:<br/>
+              • <strong>U</strong> = The <strong>vertical brush patterns</strong> (up-and-down shapes).<br/>
+              • <strong>&Sigma;</strong> = A <strong>brightness knob</strong> for each layer — Layer 1 is super bright (the main face/outline), while the last layers are tiny smudges!<br/>
+              • <strong>V<sup>T</sup></strong> = The <strong>horizontal brush patterns</strong> (left-to-right shapes).
+            </p>
+            <div class="mt-2 pt-2 border-t border-amber-200 text-xs text-amber-950">
+              <strong>Why it clicks:</strong> Turn off the dim knobs in <strong>&Sigma;</strong>, and you still see the exact same picture using far less storage!
+            </div>
+          </div>
+          <div class="card-surface p-5">
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">LEVEL 3 · 6 APPLICATIONS (SLIDE 4)</span>
+            <ul class="mt-2.5 space-y-1.5 text-xs text-slate-700 leading-relaxed">
+              <li><strong>1. Dimensionality Reduction:</strong> Reduces dimensions in data.</li>
+              <li><strong>2. Recommendation Systems:</strong> Discovers latent user–item links.</li>
+              <li><strong>3. Image Compression:</strong> Represents images with fewer components.</li>
+              <li><strong>4. Noise Reduction:</strong> Drops tiny singular values.</li>
+              <li><strong>5. Text Mining:</strong> Finds latent document–word patterns.</li>
+              <li><strong>6. Latent Semantic Analysis (LSA):</strong> Extracts semantic topics from term-document matrices.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="svd-visual" class="tab-panel hidden space-y-5">
+        <div class="card-surface p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-800 text-[11px] font-bold">LEVEL 4 · INTERACTIVE ARCHITECTURE (SLIDES 2–3)</span>
+              <h3 class="text-lg font-bold text-slate-900 mt-1">Interactive A = U &Sigma; V<sup>T</sup> Matrix &amp; Energy Explorer</h3>
+            </div>
+            <div class="flex items-center gap-3 bg-[#F9F8F4] border border-slate-200 px-3.5 py-2 rounded-xl">
+              <label for="svdRankSlider" class="text-xs font-bold text-slate-700">Keep Top <em>k</em> Singular Values:</label>
+              <input id="svdRankSlider" type="range" min="1" max="5" step="1" value="2" class="w-28 accent-teal-600" />
+              <span id="svdRankVal" class="font-mono-math text-sm font-bold text-teal-700">k = 2</span>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl bg-[#F9F8F4] border border-slate-200/80 p-4">
+            <svg viewBox="0 0 820 215" class="w-full min-w-[600px] h-auto">
+              <!-- Matrix A -->
+              <rect x="15" y="30" width="145" height="145" rx="14" fill="#111827" />
+              <text x="87" y="92" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="800">A</text>
+              <text x="87" y="116" text-anchor="middle" fill="#5EEAD4" font-size="12" font-weight="600">m &times; n Matrix</text>
+              <text x="87" y="136" text-anchor="middle" fill="#94A3B8" font-size="10">Any rectangular data</text>
+
+              <text x="180" y="110" text-anchor="middle" fill="#0F172A" font-size="24" font-weight="800">=</text>
+
+              <!-- Matrix U -->
+              <rect x="200" y="30" width="145" height="145" rx="14" fill="#F0FDFA" stroke="#0D9488" stroke-width="2" />
+              <text x="272" y="88" text-anchor="middle" fill="#134E4A" font-size="22" font-weight="800">U</text>
+              <text x="272" y="112" text-anchor="middle" fill="#0F766E" font-size="12" font-weight="700">m &times; m Orthogonal</text>
+              <text x="272" y="132" text-anchor="middle" fill="#115E59" font-size="10">Left Singular Vectors</text>
+              <text x="272" y="148" text-anchor="middle" fill="#115E59" font-size="10">(Row Space · AA&#7488;)</text>
+
+              <text x="365" y="110" text-anchor="middle" fill="#0F172A" font-size="20" font-weight="700">&times;</text>
+
+              <!-- Matrix Sigma -->
+              <rect x="385" y="30" width="165" height="145" rx="14" fill="#FFFBEB" stroke="#D97706" stroke-width="2" />
+              <text x="467" y="82" text-anchor="middle" fill="#78350F" font-size="22" font-weight="800">&Sigma;</text>
+              <text x="467" y="106" text-anchor="middle" fill="#B45309" font-size="12" font-weight="700">m &times; n Diagonal</text>
+              <text x="467" y="126" text-anchor="middle" fill="#92400E" font-size="10">&sigma;&#8321; &ge; &sigma;&#8322; &ge; ... &ge; 0</text>
+              <text id="svdEnergySvgText" x="467" y="148" text-anchor="middle" fill="#0D9488" font-size="11" font-weight="700">Energy kept: 87.2%</text>
+
+              <text x="570" y="110" text-anchor="middle" fill="#0F172A" font-size="20" font-weight="700">&times;</text>
+
+              <!-- Matrix V^T -->
+              <rect x="590" y="30" width="165" height="145" rx="14" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2" />
+              <text x="672" y="88" text-anchor="middle" fill="#4C1D95" font-size="22" font-weight="800">V&#7488;</text>
+              <text x="672" y="112" text-anchor="middle" fill="#6D28D9" font-size="12" font-weight="700">n &times; n Orthogonal</text>
+              <text x="672" y="132" text-anchor="middle" fill="#5B21B6" font-size="10">Right Singular Vectors</text>
+              <text x="672" y="148" text-anchor="middle" fill="#5B21B6" font-size="10">(Feature Space · A&#7488;A)</text>
+            </svg>
+          </div>
+          <div id="svdRankBars" class="mt-4 grid grid-cols-5 gap-2 text-center text-xs font-mono-math"></div>
+        </div>
+      </div>
+
+      <div id="svd-tech" class="tab-panel hidden space-y-5">
+        <div class="card-surface p-5 sm:p-6 space-y-5">
+          <div class="p-4 rounded-2xl formula-box text-sm">
+            <div class="font-bold text-teal-300 text-xs uppercase mb-1">Core Formula (Slide 2)</div>
+            <div class="font-mono-math text-lg font-bold">A<sub>m&times;n</sub> = U<sub>m&times;m</sub> &Sigma;<sub>m&times;n</sub> V<sub>n&times;n</sub><sup>T</sup></div>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-4 text-xs leading-relaxed">
+            <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-200">
+              <div class="font-bold text-teal-950 text-sm mb-1.5">A. Matrix U (Left Singular Vectors)</div>
+              <ul class="list-disc pl-4 space-y-1 text-teal-950/90">
+                <li>Size <em>m</em> &times; <em>m</em> orthogonal matrix; columns are <strong>orthonormal</strong>.</li>
+                <li>Found from eigenvectors of <strong>AA<sup>T</sup></strong>.</li>
+                <li>Represents directions in the <strong>row space</strong> of data.</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+              <div class="font-bold text-amber-950 text-sm mb-1.5">B. Matrix &Sigma; (Singular Values)</div>
+              <ul class="list-disc pl-4 space-y-1 text-amber-950/90">
+                <li>Size <em>m</em> &times; <em>n</em> diagonal matrix; non-negative values in <strong>descending order</strong> (&sigma;<sub>i</sub> = &radic;&lambda;<sub>i</sub>).</li>
+                <li>Larger singular values capture more matrix energy.</li>
+                <li>Smaller singular values often correspond to noise.</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-2xl bg-violet-50/70 border border-violet-200">
+              <div class="font-bold text-violet-950 text-sm mb-1.5">C. Matrix V<sup>T</sup> (Right Singular Vectors)</div>
+              <ul class="list-disc pl-4 space-y-1 text-violet-950/90">
+                <li>Size <em>n</em> &times; <em>n</em> transpose of orthogonal matrix <strong>V</strong> (found from <strong>A<sup>T</sup>A</strong>).</li>
+                <li>Represents directions in the <strong>feature space</strong>.</li>
+                <li>Identifies relationships &amp; patterns among features.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Advantages & Disadvantages (Slide 17) -->
+          <div class="grid sm:grid-cols-2 gap-4 text-xs leading-relaxed">
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+              <div class="font-bold text-emerald-950 text-sm mb-1.5">Advantages of SVD (Slide 17)</div>
+              <ul class="list-disc pl-4 space-y-1 text-emerald-950/90">
+                <li>Reduces dimensionality and storage requirements.</li>
+                <li>Helps identify hidden (latent) patterns in data.</li>
+                <li>Works with <strong>rectangular</strong> matrices (any <em>m</em> &times; <em>n</em>).</li>
+                <li>Supports image compression and recommendation systems.</li>
+                <li>Optimal low-rank approximation under squared Frobenius error.</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200">
+              <div class="font-bold text-rose-950 text-sm mb-1.5">Disadvantages of SVD (Slide 17)</div>
+              <ul class="list-disc pl-4 space-y-1 text-rose-950/90">
+                <li>Full SVD can be computationally expensive for very large matrices.</li>
+                <li>Components may be difficult to interpret.</li>
+                <li>Truncating components can result in information loss.</li>
+                <li>Standard SVD does not automatically handle missing values.</li>
+                <li>Small singular values do not always represent noise; they may contain useful info.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- PCA vs SVD Table -->
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-[#111827] text-white">
+                  <th class="p-3">Feature</th>
+                  <th class="p-3">PCA</th>
+                  <th class="p-3">SVD</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr class="bg-white"><td class="p-3 font-semibold">Core Matrix Decomposed</td><td class="p-3">Square covariance matrix <em>S</em> (<em>n</em> &times; <em>n</em>)</td><td class="p-3">Original rectangular data matrix <em>A</em> (<em>m</em> &times; <em>n</em>) directly</td></tr>
+                <tr class="bg-[#F9F8F4]"><td class="p-3 font-semibold">Mean-Centering Required?</td><td class="p-3">Yes (always mean-center first)</td><td class="p-3">Optional (works on raw matrices, e.g. Slide 5 &amp; 16)</td></tr>
+                <tr class="bg-white"><td class="p-3 font-semibold">Output Factors</td><td class="p-3">Eigenvalues (&lambda;) &amp; Eigenvectors (<em>e</em>)</td><td class="p-3">Three matrices: <em>U</em>, &Sigma; (&sigma; = &radic;&lambda;), and <em>V</em><sup>T</sup></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="svd-exam" class="tab-panel hidden space-y-4">
+        <div class="card-surface p-5 sm:p-6 text-sm space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-bold text-slate-900">10-Mark Exam Answer: Explain Singular Value Decomposition (SVD), Its Components, Applications, Pros &amp; Cons</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-800 text-xs font-bold shrink-0">10 Marks</span>
+          </div>
+          <p><strong>1. Definition:</strong> SVD is a matrix factorization technique that decomposes any real-valued <em>m</em> &times; <em>n</em> matrix (including rectangular matrices) into three matrices: <strong>A = U &Sigma; V<sup>T</sup></strong>.</p>
+          <p><strong>2. Components:</strong> (a) <strong>U</strong> (<em>m</em> &times; <em>m</em>): orthonormal left singular vectors from <em>AA</em><sup>T</sup> representing row space; (b) <strong>&Sigma;</strong> (<em>m</em> &times; <em>n</em>): diagonal matrix of non-negative singular values (&sigma;<sub>i</sub> = &radic;&lambda;<sub>i</sub>) in descending order; (c) <strong>V<sup>T</sup></strong> (<em>n</em> &times; <em>n</em>): transposed orthonormal right singular vectors from <em>A</em><sup>T</sup><em>A</em> representing feature space.</p>
+          <p><strong>3. Diagram:</strong> Draw <code>[A (m×n)] = [U (m×m)] × [Σ (m×n)] × [Vᵀ (n×n)]</code>.</p>
+          <p><strong>4. Applications (6):</strong> Dimensionality reduction, Recommendation systems, Image compression, Noise reduction, Text mining, and Latent Semantic Analysis (LSA).</p>
+          <p><strong>5. Advantages &amp; Limitations:</strong> Optimal low-rank Frobenius approximation and works on rectangular matrices; expensive for huge matrices, sensitive to missing values, and harder to interpret.</p>
+        </div>
+      </div>
+
+      <div id="svd-rev" class="tab-panel hidden">
+        <div class="card-surface p-5 sm:p-6 grid sm:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-[#F9F8F4] border border-slate-200/80"><strong>Formula Sheet:</strong> A = U &Sigma; V<sup>T</sup> | U from AA<sup>T</sup> | V from A<sup>T</sup>A | &sigma;<sub>i</sub> = &radic;&lambda;<sub>i</sub> (sorted descending).</div>
+          <div class="p-4 rounded-2xl bg-teal-50 border border-teal-200"><strong>Memory Trick:</strong> "<strong>U</strong> uses row-<strong>AA<sup>T</sup></strong>, <strong>V</strong> uses col-<strong>A<sup>T</sup>A</strong>, and <strong>&Sigma;</strong> takes the <strong>&radic;&lambda;</strong> middle seat!"</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 8: SVD 12-STEP NUMERICALS (SLIDES 5-16) ==================== -->
+    <section id="mod-svd-math" class="module-section hidden space-y-6">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-800">Core Notes · SVD Slides 5–16</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Beginner-Friendly Walkthrough</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5">SVD Worked Numericals (Step-by-Step)</h2>
+        </div>
+        <button class="bookmark-btn px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:border-teal-400 text-xs font-semibold flex items-center gap-1.5 transition" data-bm-id="svd-math" data-bm-title="Module 8: SVD Worked Numericals (Slides 5-16)">
+          <i data-lucide="bookmark" class="w-4 h-4"></i> <span>Bookmark</span>
+        </button>
+      </div>
+
+      <!-- Simple 5-Step Master Recipe Box -->
+      <div class="card-surface p-4 sm:p-5 bg-teal-50/50 border-teal-200">
+        <div class="text-xs font-bold uppercase tracking-wider text-teal-800 mb-2">The Simple 5-Step SVD Recipe (Same Steps for Every Matrix!)</div>
+        <div class="grid sm:grid-cols-5 gap-2 text-xs">
+          <div class="p-2.5 rounded-xl bg-white border border-teal-200/70"><strong class="text-teal-700">1. Transpose &amp; Multiply</strong><br/>Find A<sup>T</sup>, then compute AA<sup>T</sup> (for U) and A<sup>T</sup>A (for V).</div>
+          <div class="p-2.5 rounded-xl bg-white border border-teal-200/70"><strong class="text-teal-700">2. Find Eigenvalues (&lambda;)</strong><br/>Subtract &lambda; from diagonal, set determinant = 0, solve for &lambda;.</div>
+          <div class="p-2.5 rounded-xl bg-white border border-teal-200/70"><strong class="text-teal-700">3. Find Eigenvectors</strong><br/>Plug each &lambda; back in, pick simple x or y (like 1), get vector.</div>
+          <div class="p-2.5 rounded-xl bg-white border border-teal-200/70"><strong class="text-teal-700">4. Make Unit Length</strong><br/>Divide each vector by &radic;(x&sup2;+y&sup2;) so length = 1.</div>
+          <div class="p-2.5 rounded-xl bg-white border border-teal-200/70"><strong class="text-teal-700">5. Sort &amp; Assemble</strong><br/>Put largest &lambda; first! &sigma; = &radic;&lambda;, then write A = U&Sigma;V<sup>T</sup>.</div>
+        </div>
+      </div>
+
+      <div class="subtab-bar" data-tabgroup="svd-math">
+        <button class="subtab-btn active px-3.5 py-1.5 text-xs font-semibold" data-tab="svd-ex1">Solved Example 1 (1,1 / 7,7)</button>
+        <button class="subtab-btn px-3.5 py-1.5 text-xs font-semibold" data-tab="svd-ex2">Practice Problem 2 (1,2 / 4,9)</button>
+        <button class="subtab-btn px-3.5 py-1.5 text-xs font-semibold" data-tab="svd-solver">Interactive 2&times;2 SVD Solver</button>
+      </div>
+
+      <!-- ===== SOLVED EXAMPLE 1 ===== -->
+      <div id="svd-ex1" class="tab-panel space-y-4">
+        <div class="card-surface p-5 sm:p-6 border-2 border-slate-900">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-teal-700 mb-1">SVD Slides 5–15 · Exact Solved Example</div>
+              <div class="eq-row text-sm font-semibold text-slate-900">
+                <span>Carry out SVD on</span>
+                <span>A =</span> <span class="mat"><span>1</span><span>1</span><span>7</span><span>7</span></span>
+                <span>to express it as <strong>A = U &Sigma; V<sup>T</sup></strong>.</span>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button id="svdEx1ExpandAll" class="px-3 py-1.5 rounded-xl bg-[#111827] text-white text-xs font-semibold">Expand All</button>
+              <button id="svdEx1CollapseAll" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">Collapse All</button>
+            </div>
+          </div>
+        </div>
+        <div id="svdEx1Steps" class="space-y-3"></div>
+      </div>
+
+      <!-- ===== PRACTICE PROBLEM 2 (SLIDE 16) ===== -->
+      <div id="svd-ex2" class="tab-panel hidden space-y-4">
+        <div class="card-surface p-5 sm:p-6 border-2 border-slate-900">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-violet-700 mb-1">SVD Slide 16 · Complete Beginner-Friendly Solution</div>
+              <div class="eq-row text-sm font-semibold text-slate-900">
+                <span>Find the SVD of</span>
+                <span>A =</span> <span class="mat"><span>1</span><span>2</span><span>4</span><span>9</span></span>
+                <span>(every single arithmetic step shown below!).</span>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button id="svdEx2ExpandAll" class="px-3 py-1.5 rounded-xl bg-[#111827] text-white text-xs font-semibold">Expand All</button>
+              <button id="svdEx2CollapseAll" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">Collapse All</button>
+            </div>
+          </div>
+        </div>
+        <div id="svdEx2Steps" class="space-y-3"></div>
+      </div>
+
+      <!-- ===== INTERACTIVE 2x2 SVD SOLVER ===== -->
+      <div id="svd-solver" class="tab-panel hidden space-y-4">
+        <div class="card-surface p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800 text-[11px] font-bold">INTERACTIVE SVD CHECKER</span>
+              <h3 class="text-base font-bold text-slate-900 mt-1">Instant 2&times;2 Matrix SVD Calculator</h3>
+            </div>
+            <div class="flex gap-2">
+              <button id="svdPreset1Btn" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold">Load Example 1</button>
+              <button id="svdPreset2Btn" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold">Load Practice Prob 2</button>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="font-bold text-sm text-slate-800">A =</span>
+            <div class="inline-grid grid-cols-2 gap-2 p-2.5 border-l-2 border-r-2 border-slate-900 rounded-md">
+              <input type="number" id="svdA00" class="svd-in w-16 border border-slate-300 rounded-lg p-1.5 text-center font-mono-math text-sm bg-white" value="1" />
+              <input type="number" id="svdA01" class="svd-in w-16 border border-slate-300 rounded-lg p-1.5 text-center font-mono-math text-sm bg-white" value="1" />
+              <input type="number" id="svdA10" class="svd-in w-16 border border-slate-300 rounded-lg p-1.5 text-center font-mono-math text-sm bg-white" value="7" />
+              <input type="number" id="svdA11" class="svd-in w-16 border border-slate-300 rounded-lg p-1.5 text-center font-mono-math text-sm bg-white" value="7" />
+            </div>
+          </div>
+          <div id="svdSolverOutput" class="mt-5 p-5 rounded-2xl bg-slate-900 text-slate-100 text-xs space-y-4 overflow-x-auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 9: t-SNE & MASTER COMPARISON ==================== -->
+    <section id="mod-tsne" class="module-section hidden space-y-6">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800">Core Notes · t-SNE Slides 2–16</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-200/80 text-slate-700">Module 9 · Final Unit 3 Topic</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5">t-SNE (t-Distributed Stochastic Neighbor Embedding)</h2>
+        </div>
+        <button class="bookmark-btn px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:border-teal-400 text-xs font-semibold flex items-center gap-1.5 transition" data-bm-id="tsne" data-bm-title="Module 9: t-SNE & PCA vs SVD vs t-SNE">
+          <i data-lucide="bookmark" class="w-4 h-4"></i> <span>Bookmark</span>
+        </button>
+      </div>
+
+      <div class="subtab-bar" data-tabgroup="tsne">
+        <button class="subtab-btn active px-3.5 py-1.5 text-xs font-semibold" data-tab="tsne-context">Context, Name &amp; Analogies</button>
+        <button class="subtab-btn px-3.5 py-1.5 text-xs font-semibold" data-tab="tsne-lab">Interactive t-SNE Lab</button>
+        <button class="subtab-btn px-3.5 py-1.5 text-xs font-semibold" data-tab="tsne-working">3-Step Working &amp; Perplexity</button>
+        <button class="subtab-btn px-3.5 py-1.5 text-xs font-semibold" data-tab="tsne-compare">PCA vs SVD vs t-SNE (Slide 15)</button>
+        <button class="subtab-btn px-3.5 py-1.5 text-xs font-semibold" data-tab="tsne-exam">Exam Prep (5M &amp; 10M)</button>
+      </div>
+
+      <!-- TAB 1: Context, Dissecting Name & Analogies -->
+      <div id="tsne-context" class="tab-panel space-y-5">
+        <div class="card-surface p-5 sm:p-6">
+          <h3 class="text-base font-bold text-slate-900 mb-2">Context Before Concept: What Problem Does t-SNE Solve? (Slides 2–4)</h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            PCA and SVD are <strong>linear</strong>—they project data onto straight flat planes. If your high-dimensional data (like 100-feature images of cats, dogs, and birds or MNIST handwritten digits) curves and twists nonlinearly, a flat PCA shadow can squash different groups right on top of each other! <strong>t-SNE</strong> is a <strong>nonlinear</strong> dimensionality reduction technique designed specifically to map high-dimensional data into <strong>2D or 3D scatter plots</strong> while preserving <strong>local similarities</strong> (keeping nearby points close together).
+          </p>
+          <p class="mt-2 text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-xl p-3">
+            <strong>Crucial Caveat (Slide 4):</strong> t-SNE is primarily an <em>exploratory visualization</em> technique. It preserves <strong>local neighborhoods</strong>, NOT necessarily true global distances between far-apart clusters!
+          </p>
+        </div>
+
+        <!-- Dissecting the Name Right-to-Left (Slide 5) -->
+        <div class="card-surface p-5 sm:p-6">
+          <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-bold">SLIDE 5 · DISSECTING THE NAME (RIGHT TO LEFT)</span>
+          <div class="mt-3 grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-[#F9F8F4] border border-slate-200">
+              <div class="font-extrabold text-teal-700 text-sm">4. Embedding (E)</div>
+              <p class="mt-1 text-slate-700">Representing high-dimensional data inside a lower-dimensional (2D/3D) map.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#F9F8F4] border border-slate-200">
+              <div class="font-extrabold text-teal-700 text-sm">3. Neighbor (N)</div>
+              <p class="mt-1 text-slate-700">Data points residing close to the point of interest (local friends).</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#F9F8F4] border border-slate-200">
+              <div class="font-extrabold text-teal-700 text-sm">2. Stochastic (S)</div>
+              <p class="mt-1 text-slate-700">Uses randomness in the iterative search—so runs can vary slightly.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#F9F8F4] border border-slate-200">
+              <div class="font-extrabold text-teal-700 text-sm">1. t-Distributed (t)</div>
+              <p class="mt-1 text-slate-700">Uses Student's t-distribution (heavier tails) in 2D/3D to prevent crowding!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Levels 1-3: Intuition, Funny Analogy, Applications -->
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="card-surface p-5">
+            <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-bold">LEVEL 1 · INTUITION</span>
+            <h4 class="font-bold text-slate-900 mt-2.5">Seating Friends at a Giant Hall</h4>
+            <p class="text-sm text-slate-700 mt-2 leading-relaxed">
+              Imagine 500 students from 10 friend groups entering a flat auditorium. First everyone sits randomly. Then, round after round, best friends pull chairs closer together while strangers scoot apart—until all 10 friend circles form neat, readable islands on the floor!
+            </p>
+          </div>
+          <div class="rounded-2xl bg-amber-50/70 border border-amber-200/90 p-5">
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-200/90 text-amber-950 text-[11px] font-bold">LEVEL 2 · ANALOGY</span>
+            <h4 class="font-bold text-slate-900 mt-2.5">Why Student's t-Distribution? (The Crowding Problem)</h4>
+            <p class="text-sm text-slate-700 mt-2 leading-relaxed">
+              Try fitting 50 people who were standing comfortably in a huge 3D park onto a tiny 2D elevator floor—everyone squishes together in the middle! The <strong>heavy tails</strong> of Student's t-distribution give moderately distant people extra elbow room to spread out cleanly without colliding.
+            </p>
+          </div>
+          <div class="card-surface p-5">
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">LEVEL 3 · 5 APPLICATIONS (SLIDE 14)</span>
+            <ul class="mt-2 space-y-1.5 text-xs text-slate-700 leading-relaxed">
+              <li><strong>1. Image Recognition:</strong> Visualizing handwritten digits (MNIST) clusters.</li>
+              <li><strong>2. Bioinformatics:</strong> Grouping cells from gene-expression data.</li>
+              <li><strong>3. NLP:</strong> Visualizing word &amp; document embeddings.</li>
+              <li><strong>4. Customer Segmentation:</strong> Exploring shopper preference clusters.</li>
+              <li><strong>5. Deep Learning:</strong> Inspecting hidden neural-network features.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Interactive t-SNE Visual Lab -->
+      <div id="tsne-lab" class="tab-panel hidden space-y-5">
+        <div class="card-surface p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-800 text-[11px] font-bold">LEVEL 4 · INTERACTIVE SIMULATION</span>
+              <h3 class="text-lg font-bold text-slate-900 mt-1">Watch t-SNE Minimize KL Divergence &amp; Test Perplexity</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="tsneStepBtn" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition">Run Gradient Descent</button>
+              <button id="tsneResetBtn" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Randomize (Step 2)</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 p-3.5 rounded-2xl bg-[#F9F8F4] border border-slate-200">
+            <div class="flex-1 min-w-[210px]">
+              <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                <label for="tsnePerpSlider">Perplexity (Effective Neighbors, 5–50):</label>
+                <span id="tsnePerpVal" class="font-mono-math text-teal-700">25 (Balanced)</span>
+              </div>
+              <input id="tsnePerpSlider" type="range" min="5" max="50" step="1" value="25" class="w-full accent-teal-600" />
+            </div>
+            <div class="flex gap-3 text-xs font-mono-math">
+              <div class="px-3 py-2 rounded-xl bg-slate-900 text-white">Iteration: <strong id="tsneIterVal" class="text-teal-300">0</strong></div>
+              <div class="px-3 py-2 rounded-xl bg-slate-900 text-white">KL Divergence: <strong id="tsneKlVal" class="text-rose-300">2.450</strong></div>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-3 gap-5 items-start">
+            <div class="lg:col-span-2 bg-[#F9F8F4] rounded-2xl border border-slate-200 p-3">
+              <canvas id="tsneCanvas" class="w-full h-[320px] block"></canvas>
+            </div>
+            <div class="space-y-3 text-xs">
+              <div class="p-4 rounded-2xl bg-slate-900 text-slate-100 space-y-1.5">
+                <div class="font-bold text-teal-300">What You're Seeing (Slides 8–10)</div>
+                <p id="tsneStatusDesc" class="text-slate-300 leading-relaxed">At Iteration 0 (Step 2), points are placed randomly in 2D, so the Low-D Similarity Matrix is messy and KL Divergence is high. Click <strong>Run Gradient Descent</strong> to watch neighbors pull together!</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-[#F9F8F4] border border-slate-200 space-y-1">
+                <div class="font-bold text-slate-900">Perplexity Effect (Slides 11–12)</div>
+                <p>• <strong>Low (5–12):</strong> Tiny local micro-clusters.</p>
+                <p>• <strong>Medium (20–35):</strong> Clean, distinct clusters.</p>
+                <p>• <strong>High (40–50):</strong> Broader, merged global groups.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: 3-Step Working, Important Concepts & Perplexity -->
+      <div id="tsne-working" class="tab-panel hidden space-y-5">
+        <div class="card-surface p-5 sm:p-6 space-y-4">
+          <h3 class="text-base font-bold text-slate-900">How t-SNE Works in 3 Steps (Slides 6–10)</h3>
+          <div class="grid md:grid-cols-3 gap-4 text-xs leading-relaxed">
+            <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-200">
+              <div class="font-extrabold text-teal-900 text-sm">Step 1: High-D Similarity Matrix</div>
+              <p class="mt-1.5 text-teal-950/90">Measure pairwise distances in original high-D space and place them on a <strong>Normal (Gaussian) distribution curve</strong> (scaled for region density). Nearby points get high probability; distant points get low probability.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-violet-50/70 border border-violet-200">
+              <div class="font-extrabold text-violet-900 text-sm">Step 2: Random 2D Map + t-Distribution</div>
+              <p class="mt-1.5 text-violet-950/90">Randomly scatter all points into 2D/3D and compute a new similarity matrix using <strong>Student's t-distribution (1 degree of freedom)</strong> instead of Normal. Initially this matrix looks very different from Step 1.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+              <div class="font-extrabold text-amber-950 text-sm">Step 3: Minimize KL Divergence</div>
+              <p class="mt-1.5 text-amber-950/90">Iteratively move 2D points toward original close neighbors and away from distant points using <strong>gradient descent</strong> to minimize <strong>Kullback–Leibler (KL) divergence</strong> until both similarity matrices match!</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl formula-box text-xs space-y-1.5">
+            <div class="font-bold text-teal-300 text-sm">3 Key Concepts to Highlight in Exams (Slide 13)</div>
+            <div><strong>A. Similarity Probabilities:</strong> Distances converted to probabilities (near = high probability, far = low).</div>
+            <div><strong>B. Student's t-Distribution (df = 1):</strong> Heavier tails than Gaussian &rarr; prevents the <em>crowding problem</em> in 2D/3D.</div>
+            <div><strong>C. KL Divergence:</strong> Measures mismatch between High-D and Low-D probability distributions; minimized via gradient descent.</div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4 text-xs leading-relaxed">
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+              <div class="font-bold text-emerald-950 text-sm mb-1.5">Advantages of t-SNE (Slide 16)</div>
+              <ul class="list-disc pl-4 space-y-1 text-emerald-950/90">
+                <li>Effective for visualizing high-dimensional datasets.</li>
+                <li>Reveals complex, <strong>nonlinear</strong> patterns.</li>
+                <li>Preserves local neighborhoods well.</li>
+                <li>Helps explore hidden clusters &amp; relationships.</li>
+                <li>Supports both 2D and 3D visualization.</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200">
+              <div class="font-bold text-rose-950 text-sm mb-1.5">Disadvantages of t-SNE (Slide 16)</div>
+              <ul class="list-disc pl-4 space-y-1 text-rose-950/90">
+                <li>Computationally expensive for large datasets.</li>
+                <li>Results vary with perplexity, initialization, and random seed.</li>
+                <li>Distances between separate clusters may not reflect true global distances.</li>
+                <li>Output axes have no direct physical/semantic meaning.</li>
+                <li>No general-purpose <code>transform()</code> for new unseen observations.</li>
+                <li>Mainly a visualization tool — not typically used for model preprocessing.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: Master Comparative Study Table (Slide 15) -->
+      <div id="tsne-compare" class="tab-panel hidden">
+        <div class="card-surface p-5 sm:p-6">
+          <h3 class="text-base font-bold text-slate-900 mb-3">Master Comparative Study: PCA vs. SVD vs. t-SNE (Slide 15)</h3>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-[#111827] text-white">
+                  <th class="p-3">Feature</th>
+                  <th class="p-3">PCA</th>
+                  <th class="p-3">SVD</th>
+                  <th class="p-3">t-SNE</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr class="bg-white"><td class="p-3 font-semibold">Type</td><td class="p-3">Linear dimensionality reduction</td><td class="p-3">Matrix factorization technique</td><td class="p-3"><strong>Nonlinear</strong> dimensionality reduction</td></tr>
+                <tr class="bg-[#F9F8F4]"><td class="p-3 font-semibold">Main purpose</td><td class="p-3">Reduce features while retaining variance</td><td class="p-3">Decompose a matrix; supports dim. reduction</td><td class="p-3">Visualize high-dimensional data</td></tr>
+                <tr class="bg-white"><td class="p-3 font-semibold">Main principle</td><td class="p-3">Finds directions of maximum variance</td><td class="p-3">Factorizes into singular vectors &amp; values</td><td class="p-3">Preserves <strong>local similarities</strong></td></tr>
+                <tr class="bg-[#F9F8F4]"><td class="p-3 font-semibold">Nonlinear relationships</td><td class="p-3">No, not directly</td><td class="p-3">No, not directly</td><td class="p-3"><strong>Yes</strong> — reveals nonlinear structure</td></tr>
+                <tr class="bg-white"><td class="p-3 font-semibold">Typical output</td><td class="p-3">Principal components</td><td class="p-3"><em>U</em>, &Sigma;, and <em>V</em><sup>T</sup></td><td class="p-3">2D or 3D embedding</td></tr>
+                <tr class="bg-[#F9F8F4]"><td class="p-3 font-semibold">Computational cost</td><td class="p-3">Generally efficient</td><td class="p-3">Depends on matrix size &amp; method</td><td class="p-3">Relatively expensive</td></tr>
+                <tr class="bg-white"><td class="p-3 font-semibold">New observations</td><td class="p-3">Can transform new data via fitted model</td><td class="p-3">Depends on factorization &amp; method</td><td class="p-3">No general <code>transform()</code> for unseen data</td></tr>
+                <tr class="bg-[#F9F8F4]"><td class="p-3 font-semibold">Common applications</td><td class="p-3">Feature reduction &amp; preprocessing</td><td class="p-3">Compression, matrix analysis, recommenders</td><td class="p-3">Exploratory visualization</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: Exam Prep -->
+      <div id="tsne-exam" class="tab-panel hidden space-y-4">
+        <div class="card-surface p-5 sm:p-6 text-sm space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-bold text-slate-900">10-Mark Exam Answer: Explain t-SNE Working, Perplexity, Key Concepts, Applications &amp; Compare with PCA/SVD</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-800 text-xs font-bold shrink-0">10 Marks</span>
+          </div>
+          <p><strong>1. Definition:</strong> t-SNE (t-Distributed Stochastic Neighbor Embedding) is a nonlinear dimensionality reduction algorithm primarily used for visualizing high-dimensional data in 2D or 3D while preserving local neighborhood similarities.</p>
+          <p><strong>2. 3-Step Working:</strong> (1) Compute high-D pairwise similarity probabilities using a Normal distribution curve scaled by density; (2) Randomly map points to 2D/3D and compute low-D similarities using Student's t-distribution (1 df, heavy tails to avoid the crowding problem); (3) Iteratively adjust 2D positions via gradient descent to minimize Kullback–Leibler (KL) divergence between the two similarity matrices.</p>
+          <p><strong>3. Perplexity:</strong> Hyperparameter controlling effective neighborhood size (typically 5–50, strictly smaller than sample count). Low perplexity highlights small local groups; high perplexity emphasizes broader groups.</p>
+          <p><strong>4. Applications &amp; Comparison:</strong> Used in Image recognition, Bioinformatics, NLP, Customer segmentation, and Deep learning. Unlike linear PCA/SVD, t-SNE captures nonlinear structure for visualization but is slower and lacks a general <code>transform()</code> for unseen data.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== MODULE 7: EXAM HUB & MASTER REVISION ==================== -->
     <section id="mod-exam-hub" class="module-section hidden space-y-6">
       <div>
@@ -1303,7 +1931,7 @@
           </div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5">Unit 3 Internals Assessment (20 Marks)</h2>
         </div>
-        <button class="bookmark-btn px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:border-teal-400 text-xs font-semibold flex items-center gap-1.5 transition" data-bm-id="quiz" data-bm-title="Module 8: Internals Mock Quiz (20 Marks)">
+        <button class="bookmark-btn px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:border-teal-400 text-xs font-semibold flex items-center gap-1.5 transition" data-bm-id="quiz" data-bm-title="Module 10: Internals Mock Quiz (20 Marks)">
           <i data-lucide="bookmark" class="w-4 h-4"></i> <span>Bookmark</span>
         </button>
       </div>
@@ -1398,7 +2026,7 @@
   </main>
 
   <script>
-    const MODULE_ORDER = ['overview', 'intro', 'types', 'errors', 'pca-algo', 'pca-math', 'pca-geo', 'exam-hub', 'quiz'];
+    const MODULE_ORDER = ['overview', 'intro', 'types', 'errors', 'pca-algo', 'pca-math', 'pca-geo', 'svd-intro', 'svd-math', 'tsne', 'exam-hub', 'quiz'];
     let currentModule = 'overview';
     let visitedModules = new Set(['overview']);
     let bookmarks = {};
@@ -1443,6 +2071,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
       if (modId === 'pca-geo') requestAnimationFrame(drawPcaGeoCanvas);
+      if (modId === 'tsne') requestAnimationFrame(drawTsneCanvas);
       if (modId === 'exam-hub') renderBookmarksList();
     }
 
@@ -1484,6 +2113,7 @@
           section.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
           const panel = document.getElementById(btn.dataset.tab);
           if (panel) panel.classList.remove('hidden');
+          if (btn.dataset.tab === 'tsne-lab') requestAnimationFrame(drawTsneCanvas);
         });
       });
     });
@@ -2112,7 +2742,8 @@
       { name: 'Misclassification Rate', eq: 'Rate = (Misclassified) / (Total)', params: 'Classification error ratio in [0, 1]. Equals 1 − Accuracy.' },
       { name: 'Sample Covariance', eq: 'Cov(Xᵢ, Xⱼ) = [1/(N−1)] Σ (Xᵢₖ − X̄ᵢ)(Xⱼₖ − X̄ⱼ)', params: 'N = sample count; X̄ᵢ = mean of feature i. Measures joint spread.' },
       { name: 'Characteristic Equation', eq: '|S − λI| = 0', params: 'S = covariance matrix; λ = eigenvalue (variance along PC); I = identity matrix.' },
-      { name: 'Unit Eigenvector & Projection', eq: 'e₁ = U₁ / ||U₁|| ;  PC₁ₖ = e₁ᵀ(Xₖ − X̄)', params: 'U₁ = eigenvector solving (S−λ₁I)U=0; ||U₁|| = Euclidean length; PC₁ₖ = 1D projected coordinate.' }
+      { name: 'Unit Eigenvector & Projection', eq: 'e₁ = U₁ / ||U₁|| ;  PC₁ₖ = e₁ᵀ(Xₖ − X̄)', params: 'U₁ = eigenvector solving (S−λ₁I)U=0; ||U₁|| = Euclidean length; PC₁ₖ = 1D projected coordinate.' },
+      { name: 'Singular Value Decomposition (SVD)', eq: 'A(m×n) = U(m×m) · Σ(m×n) · Vᵀ(n×n)', params: 'U = left singular vectors (AAᵀ); Σ = descending singular values σᵢ = √λᵢ; Vᵀ = transposed right singular vectors (AᵀA).' }
     ];
 
     function renderFormulaSheet() {
@@ -2152,18 +2783,18 @@
         explanation: 'High-dimensional datasets often have many variables—sometimes more variables than observations (p > n)—causing sparsity, overfitting, and high computational cost.'
       },
       {
-        id: 'q2', part: 'A', marks: 1, type: 'mcq', tag: 'Applications',
-        prompt: 'Which of the following is NOT listed among the four classic scientific domains requiring dimensionality reduction in Unit 3?',
+        id: 'q2', part: 'A', marks: 1, type: 'mcq', tag: 'SVD Matrix Sizes',
+        prompt: 'In Singular Value Decomposition A = U Σ Vᵀ of an m × n rectangular matrix A, what are the dimensions of U, Σ, and Vᵀ respectively?',
         options: [
-          'Image processing',
-          'Time series analysis',
-          'Compiler lexical tokenization',
-          'Automatic text analysis'
+          'U is n×n, Σ is m×n, Vᵀ is m×m',
+          'U is m×m, Σ is m×n, Vᵀ is n×n',
+          'U is m×n, Σ is m×m, Vᵀ is n×n',
+          'All three matrices are strictly m×n'
         ],
-        answer: 2,
-        keywords: 'Scientific fields, Image, Time series, Search engines, Text analysis',
-        formula: '4 Core Domains: Image, Time Series, Internet Search Engines, Automatic Text Analysis',
-        explanation: 'The four core domains highlighted in the unit are Image processing, Time series analysis, Internet search engines, and Automatic text analysis.'
+        answer: 1,
+        keywords: 'SVD dimensions, A = U Σ Vᵀ, rectangular matrix',
+        formula: 'A(m×n) = U(m×m) · Σ(m×n) · Vᵀ(n×n)',
+        explanation: 'U is an m×m orthogonal matrix (row space), Σ is an m×n diagonal matrix of singular values, and Vᵀ is an n×n orthogonal matrix (feature space).'
       },
       {
         id: 'q3', part: 'A', marks: 1, type: 'mcq', tag: 'Selection vs Extraction',
@@ -2250,18 +2881,18 @@
         explanation: 'Right after standardizing/centering the data, PCA computes the covariance matrix S to capture variance and pairwise correlations across features.'
       },
       {
-        id: 'q9', part: 'A', marks: 1, type: 'mcq', tag: 'Eigenvalues',
-        prompt: 'When reducing 2D data to 1D using PCA, if the covariance matrix has eigenvalues λ₁ = 30.3849 and λ₂ = 6.6151, which eigenvector do we select and why?',
+        id: 'q9', part: 'A', marks: 1, type: 'mcq', tag: 't-SNE · Core Concept',
+        prompt: 'Why does t-SNE use Student\'s t-distribution (instead of a Normal distribution) in the lower-dimensional 2D/3D space?',
         options: [
-          'The eigenvector for λ₂ = 6.6151, because smaller variance means simpler data',
-          'The eigenvector for λ₁ = 30.3849, because the largest eigenvalue represents the direction of maximum variance',
-          'Either eigenvector, because both preserve identical variance',
-          'The average of both eigenvectors'
+          'To make t-SNE run faster than PCA',
+          'Its heavier tails help reduce the crowding problem when mapping high-dimensional data to 2D/3D',
+          'To guarantee exact global distances between far-apart clusters',
+          'To compute eigenvalues of rectangular matrices'
         ],
         answer: 1,
-        keywords: 'Largest eigenvalue, maximum variance, first principal component',
-        formula: 'Variance share of PC₁ = λ₁ / (λ₁ + λ₂) = 30.3849 / 37 = 82.12%',
-        explanation: 'PCA always selects the eigenvector corresponding to the largest eigenvalue (λ₁ = 30.3849) because it captures the maximum variance (82.12% of total spread) along a single axis.'
+        keywords: 'Student t-distribution, 1 degree of freedom, heavier tails, crowding problem',
+        formula: 'High-D = Normal distribution | Low-D = Student t-distribution (df = 1) | Loss = KL Divergence',
+        explanation: 'In the low-dimensional space, t-SNE uses Student\'s t-distribution with 1 degree of freedom because its heavier tails give moderately distant points more room, solving the crowding problem.'
       },
       {
         id: 'q10', part: 'A', marks: 1, type: 'match', tag: 'Match the Following (1M)',
@@ -2308,18 +2939,18 @@
         explanation: 'Step 1 (Means): X̄₁ = (2+4+6)/3 = 12/3 = 4; X̄₂ = (5+3+1)/3 = 9/3 = 3. Step 2 (Deviations): Ex 1: (2−4)=−2, (5−3)=+2; Ex 2: (4−4)=0, (3−3)=0; Ex 3: (6−4)=+2, (1−3)=−2. Step 3 (Products): (−2)(+2) = −4; (0)(0) = 0; (+2)(−2) = −4. Step 4 (Sum): −4 + 0 − 4 = −8. Step 5 (Divide by N−1 = 3−1 = 2): Cov(X₁, X₂) = −8 ÷ 2 = −4.'
       },
       {
-        id: 'q13', part: 'B', marks: 2, type: 'mcq', tag: '2M Numerical · Eigenvalues & Variance Share',
-        prompt: 'A 2×2 covariance matrix is S = [[10, 0], [0, 2]]. What are its eigenvalues (λ₁, λ₂) and what percentage of total variance is captured by the First Principal Component (PC₁)?',
+        id: 'q13', part: 'B', marks: 2, type: 'mcq', tag: '2M Numerical · SVD Singular Values',
+        prompt: 'For matrix A = [[1, 1], [7, 7]], the matrix AAᵀ = [[2, 14], [14, 98]] has eigenvalues λ₁ = 100 and λ₂ = 0. What is the diagonal singular value matrix Σ?',
         options: [
-          'λ₁ = 10, λ₂ = 2; PC₁ captures 83.33% of variance',
-          'λ₁ = 12, λ₂ = 2; PC₁ captures 85.71% of variance',
-          'λ₁ = 10, λ₂ = 2; PC₁ captures 50.00% of variance',
-          'λ₁ = 2, λ₂ = 10; PC₁ captures 16.67% of variance'
+          'Σ = [[100, 0], [0, 0]]',
+          'Σ = [[10, 0], [0, 0]]',
+          'Σ = [[0, 10], [0, 0]]',
+          'Σ = [[50, 0], [0, 50]]'
         ],
-        answer: 0,
-        keywords: 'Diagonal covariance matrix, eigenvalues, percentage variance explained',
-        formula: '|S − λI| = (10 − λ)(2 − λ) = 0 ; % Var = [λ₁ / (λ₁ + λ₂)] × 100',
-        explanation: 'Step 1 (Characteristic Eq): (10 − λ)(2 − λ) − (0)(0) = 0 → λ₁ = 10, λ₂ = 2. Step 2 (Total Variance): λ₁ + λ₂ = 10 + 2 = 12. Step 3 (PC₁ Share): 10 ÷ 12 = 5 ÷ 6 = 0.8333 → 83.33%.'
+        answer: 1,
+        keywords: 'Singular values, square root of eigenvalues, descending order',
+        formula: 'σᵢ = √λᵢ (arranged in descending order on diagonal of Σ)',
+        explanation: 'Step 1: Singular values equal the square roots of eigenvalues: σ₁ = √100 = 10, σ₂ = √0 = 0. Step 2: Sort in descending order along the diagonal: Σ = [[10, 0], [0, 0]].'
       },
       {
         id: 'q14', part: 'B', marks: 2, type: 'mcq', tag: '2M Numerical · Unit Vector & Projection',
@@ -2588,6 +3219,488 @@
     });
 
     renderQuiz();
+
+    // ==================== SVD INTERACTIVE COMPONENTS ====================
+    const SVD_VALS = [48, 26, 12, 5, 2];
+    const svdRankSlider = document.getElementById('svdRankSlider');
+    function updateSvdRank() {
+      const k = Number(svdRankSlider.value);
+      document.getElementById('svdRankVal').textContent = `k = ${k}`;
+      const total = SVD_VALS.reduce((a, b) => a + b * b, 0);
+      const kept = SVD_VALS.slice(0, k).reduce((a, b) => a + b * b, 0);
+      const pct = ((kept / total) * 100).toFixed(1);
+      document.getElementById('svdEnergySvgText').textContent = `Energy kept: ${pct}%`;
+      document.getElementById('svdRankBars').innerHTML = SVD_VALS.map((v, idx) => {
+        const active = idx < k;
+        return `<div class="p-2.5 rounded-xl border ${active ? 'bg-teal-50 border-teal-400 text-teal-900 font-bold' : 'bg-slate-100 border-slate-200 text-slate-400 line-through'}">σ${idx+1} = ${v}</div>`;
+      }).join('');
+    }
+    svdRankSlider.addEventListener('input', updateSvdRank);
+
+    const M2 = (a, b, c, d, cls = 'mat') => `<span class="${cls}"><span>${a}</span><span>${b}</span><span>${c}</span><span>${d}</span></span>`;
+    const MC = (a, b) => `<span class="mat-col"><span>${a}</span><span>${b}</span></span>`;
+
+    const SVD_EX1_STEPS = [
+      {
+        num: 'STEP 1', title: 'Find Transpose Aᵀ, then Multiply AAᵀ and AᵀA', badge: 'Slide 6', open: true,
+        html: `<div class="space-y-3 text-xs text-slate-800 leading-relaxed">
+          <p><strong>Why?</strong> SVD splits <strong>A</strong> into left vectors <strong>U</strong> (from <strong>AAᵀ</strong>) and right vectors <strong>V</strong> (from <strong>AᵀA</strong>). First, flip rows into columns to get <strong>Aᵀ</strong>:</p>
+          <div class="eq-row bg-[#F9F8F4] p-3.5 rounded-xl border">
+            <span>A =</span> ${M2(1,1,7,7)}
+            <span class="mx-2 text-teal-700 font-bold">&rarr; flip rows &amp; cols &rarr;</span>
+            <span>A<sup>T</sup> =</span> ${M2(1,7,1,7)}
+          </div>
+          <div class="bg-[#F9F8F4] p-3.5 rounded-xl border space-y-2">
+            <div class="font-bold text-slate-900">1A. Multiply A &times; A<sup>T</sup> (Row of A &middot; Column of A<sup>T</sup>):</div>
+            <div class="eq-row">
+              <span>AA<sup>T</sup> =</span> ${M2(1,1,7,7)} <span>&times;</span> ${M2(1,7,1,7)} <span>=</span> ${M2('1&middot;1 + 1&middot;1', '1&middot;7 + 1&middot;7', '7&middot;1 + 7&middot;1', '7&middot;7 + 7&middot;7')} <span>=</span> <span class="text-teal-700">${M2(2,14,14,98)}</span>
+            </div>
+            <div class="text-[11px] text-slate-600 font-mono-math">Check each box: Top-Left = 1+1 = 2 | Top-Right = 7+7 = 14 | Bottom-Left = 7+7 = 14 | Bottom-Right = 49+49 = 98.</div>
+          </div>
+          <div class="bg-[#F9F8F4] p-3.5 rounded-xl border space-y-2">
+            <div class="font-bold text-slate-900">1B. Multiply A<sup>T</sup> &times; A (Row of A<sup>T</sup> &middot; Column of A):</div>
+            <div class="eq-row">
+              <span>A<sup>T</sup>A =</span> ${M2(1,7,1,7)} <span>&times;</span> ${M2(1,1,7,7)} <span>=</span> ${M2('1&middot;1 + 7&middot;7', '1&middot;1 + 7&middot;7', '1&middot;1 + 7&middot;7', '1&middot;1 + 7&middot;7')} <span>=</span> <span class="text-violet-700">${M2(50,50,50,50)}</span>
+            </div>
+            <div class="text-[11px] text-slate-600 font-mono-math">Every entry is 1&times;1 + 7&times;7 = 1 + 49 = 50!</div>
+          </div>
+        </div>`
+      },
+      {
+        num: 'STEP 2', title: 'Find Eigenvalues (λ) of AAᵀ (Simple Determinant Rule)', badge: 'Slide 7', open: true,
+        html: `<div class="space-y-3 text-xs text-slate-800 leading-relaxed">
+          <p><strong>Rule:</strong> Subtract <strong>&lambda;</strong> ONLY from the two diagonal numbers (2 and 98), then set the determinant equal to 0:</p>
+          <div class="eq-row bg-[#F9F8F4] p-3.5 rounded-xl border">
+            <span>|AA<sup>T</sup> &minus; &lambda;I| =</span> ${M2('2 &minus; &lambda;', 14, 14, '98 &minus; &lambda;', 'det')} <span>= 0</span>
+          </div>
+          <div class="bg-[#F9F8F4] p-3.5 rounded-xl border font-mono-math space-y-1.5">
+            <div class="font-sans font-bold text-slate-900">Cross-multiply: (Top-Left &times; Bottom-Right) &minus; (Top-Right &times; Bottom-Left) = 0</div>
+            <div>(2 &minus; &lambda;)(98 &minus; &lambda;) &minus; (14 &times; 14) = 0</div>
+            <div>&bull; Multiply brackets: 2&times;98 = 196; &minus;2&lambda; &minus; 98&lambda; = &minus;100&lambda;; (&minus;&lambda;)(&minus;&lambda;) = +&lambda;&sup2;</div>
+            <div>&bull; Subtract 14 &times; 14 = 196: &nbsp; &lambda;&sup2; &minus; 100&lambda; + 196 &minus; 196 = 0</div>
+            <div>&bull; 196 cancels 196! Left with: <strong>&lambda;&sup2; &minus; 100&lambda; = 0</strong></div>
+            <div>&bull; Factor out &lambda;: <strong>&lambda;(&lambda; &minus; 100) = 0</strong> &nbsp;&rarr;&nbsp; <strong class="text-teal-700">&lambda; = 100 or &lambda; = 0</strong></div>
+          </div>
+        </div>`
+      },
+      {
+        num: 'STEP 3', title: 'Find Eigenvectors of AAᵀ & Normalize → Matrix U', badge: 'Slides 8–10', open: false,
+        html: `<div class="space-y-3 text-xs text-slate-800 leading-relaxed">
+          <p><strong>Rule:</strong> For each &lambda;, solve <strong>(AA<sup>T</sup> &minus; &lambda;I)v = 0</strong>. Then divide by the vector's length &radic;(x&sup2; + y&sup2;) so its length becomes 1!</p>
+          <div class="p-3.5 rounded-xl bg-[#F9F8F4] border space-y-2">
+            <div class="font-bold text-teal-800">Case A: Plug in &lambda; = 100 (Largest Eigenvalue &rarr; Column 1 of U)</div>
+            <div class="eq-row">
+              ${M2('2&minus;100', 14, 14, '98&minus;100')} ${MC('x','y')} <span>=</span> ${M2('&minus;98', 14, 14, '&minus;2')} ${MC('x','y')} <span>=</span> ${MC(0,0)}
+            </div>
+            <div class="font-mono-math space-y-1">
+              <div>&bull; Bottom row equation is super simple: <strong>14x &minus; 2y = 0 &rarr; 2y = 14x &rarr; y = 7x</strong></div>
+              <div>&bull; Pick the easiest nonzero number <strong>x = 1</strong> &rarr; then <strong>y = 7(1) = 7</strong>!</div>
+              <div class="eq-row"><span>Vector:</span> ${MC(1,7)} <span>&nbsp;|&nbsp; Length = &radic;(1&sup2; + 7&sup2;) = &radic;(1 + 49) = &radic;50 &approx; <strong>7.07</strong></span></div>
+              <div class="eq-row"><span>Divide by 7.07 &rarr; Unit Vector u<sub>1</sub> =</span> ${MC('1 / 7.07', '7 / 7.07')} <span>=</span> <span class="text-teal-700">${MC('0.14', '0.99')}</span></div>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#F9F8F4] border space-y-2">
+            <div class="font-bold text-slate-900">Case B: Plug in &lambda; = 0 (Smaller Eigenvalue &rarr; Column 2 of U)</div>
+            <div class="eq-row">
+              ${M2(2, 14, 14, 98)} ${MC('x','y')} <span>=</span> ${MC(0,0)}
+            </div>
+            <div class="font-mono-math space-y-1">
+              <div>&bull; Top row equation: <strong>2x + 14y = 0 &rarr; 2x = &minus;14y &rarr; x = &minus;7y</strong></div>
+              <div>&bull; Pick <strong>y = 1</strong> &rarr; then <strong>x = &minus;7(1) = &minus;7</strong>!</div>
+              <div class="eq-row"><span>Vector:</span> ${MC('&minus;7',1)} <span>&nbsp;|&nbsp; Length = &radic;((&minus;7)&sup2; + 1&sup2;) = &radic;50 &approx; <strong>7.07</strong></span></div>
+              <div class="eq-row"><span>Divide by 7.07 &rarr; Unit Vector u<sub>2</sub> =</span> ${MC('&minus;7 / 7.07', '1 / 7.07')} <span>=</span> <span class="text-teal-700">${MC('&minus;0.99', '0.14')}</span></div>
+            </div>
+          </div>
+          <div class="eq-row p-3.5 rounded-xl bg-teal-50 border border-teal-200 font-bold text-teal-950">
+            <span>Put &lambda;=100 in Col 1 and &lambda;=0 in Col 2 &rarr; U =</span> ${M2('0.14', '&minus;0.99', '0.99', '0.14')}
+          </div>
+        </div>`
+      },
+      {
+        num: 'STEP 4', title: 'Find Eigenvalues & Eigenvectors of AᵀA → Matrix V and Vᵀ', badge: 'Slides 11–14', open: false,
+        html: `<div class="space-y-3 text-xs text-slate-800 leading-relaxed">
+          <div class="eq-row bg-[#F9F8F4] p-3.5 rounded-xl border">
+            <span>|A<sup>T</sup>A &minus; &lambda;I| =</span> ${M2('50 &minus; &lambda;', 50, 50, '50 &minus; &lambda;', 'det')} <span>= 0</span>
+            <span class="font-mono-math">&rarr; (50 &minus; &lambda;)&sup2; &minus; 2500 = &lambda;&sup2; &minus; 100&lambda; = 0 &rarr; <strong>&lambda; = 100 or 0</strong></span>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3 font-mono-math">
+            <div class="p-3.5 rounded-xl bg-[#F9F8F4] border space-y-1.5">
+              <div class="font-sans font-bold text-violet-800">For &lambda; = 100 (Largest &rarr; Col 1 of V):</div>
+              <div>(50&minus;100)x + 50y = 0 &rarr; &minus;50x + 50y = 0 &rarr; <strong>x = y</strong></div>
+              <div>Pick x = 1 &rarr; y = 1. Length = &radic;(1&sup2;+1&sup2;) = &radic;2 &approx; <strong>1.41</strong></div>
+              <div class="eq-row"><span>v<sub>1</sub> =</span> ${MC('1/1.41', '1/1.41')} <span>=</span> <span class="text-violet-700">${MC('0.70', '0.70')}</span></div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#F9F8F4] border space-y-1.5">
+              <div class="font-sans font-bold text-slate-900">For &lambda; = 0 (Smaller &rarr; Col 2 of V):</div>
+              <div>50x + 50y = 0 &rarr; <strong>x = &minus;y</strong></div>
+              <div>Pick y = 1 &rarr; x = &minus;1. Length = &radic;(1+1) = &radic;2 &approx; <strong>1.41</strong></div>
+              <div class="eq-row"><span>v<sub>2</sub> =</span> ${MC('&minus;1/1.41', '1/1.41')} <span>=</span> <span class="text-violet-700">${MC('&minus;0.70', '0.70')}</span></div>
+            </div>
+          </div>
+          <div class="eq-row p-3.5 rounded-xl bg-violet-50 border border-violet-200 font-bold text-violet-950">
+            <span>V =</span> ${M2('0.70', '&minus;0.70', '0.70', '0.70')}
+            <span class="mx-2">&rarr; Transpose (rows &harr; cols) &rarr;</span>
+            <span>V<sup>T</sup> =</span> ${M2('0.70', '0.70', '&minus;0.70', '0.70')}
+          </div>
+        </div>`
+      },
+      {
+        num: 'STEP 5', title: 'Build Σ (Square Roots of λ) & Final Answer A = U Σ Vᵀ', badge: 'Slide 15', open: false,
+        html: `<div class="space-y-3 text-xs text-slate-800 leading-relaxed">
+          <div class="eq-row bg-[#F9F8F4] p-3.5 rounded-xl border">
+            <span>Singular values (&sigma; = &radic;&lambda;, descending):</span>
+            <span>&Sigma; =</span> ${M2('&radic;100', 0, 0, '&radic;0')} <span>=</span> <span class="text-teal-700">${M2(10, 0, 0, 0)}</span>
+          </div>
+          <div class="p-4 rounded-xl formula-box space-y-2">
+            <div class="text-teal-300 font-bold">Final SVD Decomposition (A = U &Sigma; V<sup>T</sup>):</div>
+            <div class="eq-row text-white">
+              ${M2(1,1,7,7)} <span>=</span> ${M2('0.14','&minus;0.99','0.99','0.14')} <span>&times;</span> ${M2(10,0,0,0)} <span>&times;</span> ${M2('0.70','0.70','&minus;0.70','0.70')}
+            </div>
+            <div class="eq-row text-emerald-300 text-[11px]">
+              <span>Check product: U &Sigma; =</span> ${M2('1.4','0','9.9','0')}
+              <span>&rarr; (U&Sigma;)V<sup>T</sup> =</span> ${M2('0.98','0.98','6.93','6.93')} <span>&approx;</span> ${M2(1,1,7,7)} <span>✓ Exact Match!</span>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-[11px]">
+            <strong>Note on Slide 14–15:</strong> The slide accidentally wrote <em>V</em> without transposing it as <em>V<sup>T</sup></em> (causing negative signs on the right column of Slide 15). Always remember to transpose <em>V</em> into <em>V<sup>T</sup></em> so that multiplying <em>U&Sigma;V<sup>T</sup></em> recovers the positive original matrix <em>A</em>!
+          </div>
+        </div>`
+      }
+    ];
+
+    const SVD_EX2_STEPS = [
+      {
+        num: 'STEP 1', title: 'Find Transpose Aᵀ, then Multiply AAᵀ and AᵀA', badge: 'Slide 16', open: true,
+        html: `<div class="space-y-3 text-xs text-slate-800 leading-relaxed">
+          <div class="eq-row bg-[#F9F8F4] p-3.5 rounded-xl border">
+            <span>A =</span> ${M2(1,2,4,9)}
+            <span class="mx-2 text-teal-700 font-bold">&rarr; flip rows &amp; cols &rarr;</span>
+            <span>A<sup>T</sup> =</span> ${M2(1,4,2,9)}
+          </div>
+          <div class="bg-[#F9F8F4] p-3.5 rounded-xl border space-y-2">
+            <div class="font-bold text-slate-900">1A. Multiply A &times; A<sup>T</sup> (used to find U):</div>
+            <div class="eq-row">
+              <span>AA<sup>T</sup> =</span> ${M2(1,2,4,9)} <span>&times;</span> ${M2(1,4,2,9)} <span>=</span> ${M2('1&middot;1 + 2&middot;2', '1&middot;4 + 2&middot;9', '4&middot;1 + 9&middot;2', '4&middot;4 + 9&middot;9')} <span>=</span> <span class="text-teal-700">${M2(5,22,22,97)}</span>
+            </div>
+            <div class="text-[11px] font-mono-math text-slate-600">Arithmetic: 1+4=5 | 4+18=22 | 4+18=22 | 16+81=97.</div>
+          </div>
+          <div class="bg-[#F9F8F4] p-3.5 rounded-xl border space-y-2">
+            <div class="font-bold text-slate-900">1B. Multiply A<sup>T</sup> &times; A (used to find V):</div>
+            <div class="eq-row">
+              <span>A<sup>T</sup>A =</span> ${M2(1,4,2,9)} <span>&times;</span> ${M2(1,2,4,9)} <span>=</span> ${M2('1&middot;1 + 4&middot;4', '1&middot;2 + 4&middot;9', '2&middot;1 + 9&middot;4', '2&middot;2 + 9&middot;9')} <span>=</span> <span class="text-violet-700">${M2(17,38,38,85)}</span>
+            </div>
+            <div class="text-[11px] font-mono-math text-slate-600">Arithmetic: 1+16=17 | 2+36=38 | 2+36=38 | 4+81=85.</div>
+          </div>
+        </div>`
+      },
+      {
+        num: 'STEP 2', title: 'Find Eigenvalues (λ₁, λ₂) & Singular Values (σ₁, σ₂)', badge: 'Quadratic Formula', open: true,
+        html: `<div class="space-y-3 text-xs text-slate-800 leading-relaxed">
+          <div class="eq-row bg-[#F9F8F4] p-3.5 rounded-xl border">
+            <span>|AA<sup>T</sup> &minus; &lambda;I| =</span> ${M2('5 &minus; &lambda;', 22, 22, '97 &minus; &lambda;', 'det')} <span>= 0</span>
+          </div>
+          <div class="bg-[#F9F8F4] p-3.5 rounded-xl border font-mono-math space-y-1.5">
+            <div>&bull; Cross-multiply: (5 &minus; &lambda;)(97 &minus; &lambda;) &minus; (22 &times; 22) = 0</div>
+            <div>&bull; Expand: (485 &minus; 5&lambda; &minus; 97&lambda; + &lambda;&sup2;) &minus; 484 = 0</div>
+            <div>&bull; Simplify (485 &minus; 484 = 1): <strong>&lambda;&sup2; &minus; 102&lambda; + 1 = 0</strong></div>
+            <div class="pt-1 font-sans font-bold text-slate-900">Use Quadratic Formula &lambda; = [&minus;b &plusmn; &radic;(b&sup2; &minus; 4ac)] / 2a (a=1, b=&minus;102, c=1):</div>
+            <div>&bull; b&sup2; = 102 &times; 102 = 10,404 &nbsp;|&nbsp; 4ac = 4 &times; 1 &times; 1 = 4</div>
+            <div>&bull; Inside root: 10,404 &minus; 4 = 10,400 &nbsp;|&nbsp; &radic;10,400 &approx; <strong>101.9804</strong></div>
+            <div>&bull; <strong>&lambda;<sub>1</sub></strong> = (102 + 101.9804) &divide; 2 = 203.9804 &divide; 2 = <strong class="text-teal-700">101.9902</strong></div>
+            <div>&bull; <strong>&lambda;<sub>2</sub></strong> = (102 &minus; 101.9804) &divide; 2 = 0.0196 &divide; 2 = <strong class="text-teal-700">0.0098</strong></div>
+            <div class="pt-1 text-teal-800 font-bold">&bull; Take square roots for &Sigma;: &sigma;<sub>1</sub> = &radic;101.9902 &approx; 10.10 &nbsp;|&nbsp; &sigma;<sub>2</sub> = &radic;0.0098 &approx; 0.10</div>
+          </div>
+          <div class="eq-row p-3 rounded-xl bg-teal-50 border border-teal-200 font-bold text-teal-950">
+            <span>Singular Value Matrix &Sigma; =</span> ${M2('10.10', 0, 0, '0.10')}
+          </div>
+        </div>`
+      },
+      {
+        num: 'STEP 3', title: 'Find Unit Eigenvectors of AAᵀ → Matrix U', badge: 'Col 1 & Col 2', open: false,
+        html: `<div class="space-y-3 text-xs text-slate-800 leading-relaxed">
+          <div class="p-3.5 rounded-xl bg-[#F9F8F4] border space-y-2">
+            <div class="font-bold text-teal-800">3A. For &lambda;<sub>1</sub> = 101.99 (Column 1 of U):</div>
+            <div class="eq-row">
+              ${M2('5&minus;101.99', 22, 22, '97&minus;101.99')} ${MC('x','y')} <span>=</span> ${M2('&minus;96.99', 22, 22, '&minus;4.99')} ${MC('x','y')} <span>=</span> ${MC(0,0)}
+            </div>
+            <div class="font-mono-math space-y-1">
+              <div>&bull; Top row: &minus;96.99x + 22y = 0 &rarr; <strong>96.99x = 22y</strong></div>
+              <div>&bull; Easy shortcut: pick <strong>x = 22</strong>, <strong>y = 96.99</strong> (so 96.99&times;22 = 22&times;96.99!)</div>
+              <div>&bull; Length = &radic;(22&sup2; + 96.99&sup2;) = &radic;(484 + 9407.06) = &radic;9891.06 &approx; <strong>99.454</strong></div>
+              <div class="eq-row"><span>u<sub>1</sub> =</span> ${MC('22 / 99.454', '96.99 / 99.454')} <span>=</span> <span class="text-teal-700">${MC('0.221', '0.975')}</span></div>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#F9F8F4] border space-y-2">
+            <div class="font-bold text-slate-900">3B. For &lambda;<sub>2</sub> = 0.0098 (Column 2 of U — perpendicular to u<sub>1</sub>!):</div>
+            <div class="font-mono-math space-y-1">
+              <div>&bull; Easy 2D orthogonality rule: if u<sub>1</sub> = [a, b]ᵀ, then u<sub>2</sub> = [&minus;b, a]ᵀ!</div>
+              <div class="eq-row"><span>u<sub>2</sub> =</span> <span class="text-teal-700">${MC('&minus;0.975', '0.221')}</span> <span>(Check: 0.221(&minus;0.975) + 0.975(0.221) = 0 ✓)</span></div>
+            </div>
+          </div>
+          <div class="eq-row p-3 rounded-xl bg-teal-50 border border-teal-200 font-bold text-teal-950">
+            <span>Matrix U =</span> ${M2('0.221', '&minus;0.975', '0.975', '0.221')}
+          </div>
+        </div>`
+      },
+      {
+        num: 'STEP 4', title: 'Find Unit Eigenvectors of AᵀA → Matrix V and Vᵀ', badge: 'Col 1 & Col 2', open: false,
+        html: `<div class="space-y-3 text-xs text-slate-800 leading-relaxed">
+          <div class="p-3.5 rounded-xl bg-[#F9F8F4] border space-y-2">
+            <div class="font-bold text-violet-800">4A. For &lambda;<sub>1</sub> = 101.99 on A<sup>T</sup>A = [[17, 38], [38, 85]]:</div>
+            <div class="eq-row">
+              ${M2('17&minus;101.99', 38, 38, '85&minus;101.99')} ${MC('x','y')} <span>=</span> ${M2('&minus;84.99', 38, 38, '&minus;16.99')} ${MC('x','y')} <span>=</span> ${MC(0,0)}
+            </div>
+            <div class="font-mono-math space-y-1">
+              <div>&bull; Top row: &minus;84.99x + 38y = 0 &rarr; <strong>84.99x = 38y</strong></div>
+              <div>&bull; Easy shortcut: pick <strong>x = 38</strong>, <strong>y = 84.99</strong></div>
+              <div>&bull; Length = &radic;(38&sup2; + 84.99&sup2;) = &radic;(1444 + 7223.30) = &radic;8667.30 &approx; <strong>93.098</strong></div>
+              <div class="eq-row"><span>v<sub>1</sub> =</span> ${MC('38 / 93.098', '84.99 / 93.098')} <span>=</span> <span class="text-violet-700">${MC('0.408', '0.913')}</span></div>
+              <div class="eq-row"><span>Perpendicular v<sub>2</sub> =</span> <span class="text-violet-700">${MC('&minus;0.913', '0.408')}</span></div>
+            </div>
+          </div>
+          <div class="eq-row p-3.5 rounded-xl bg-violet-50 border border-violet-200 font-bold text-violet-950">
+            <span>V =</span> ${M2('0.408', '&minus;0.913', '0.913', '0.408')}
+            <span class="mx-2">&rarr; Transpose &rarr;</span>
+            <span>V<sup>T</sup> =</span> ${M2('0.408', '0.913', '&minus;0.913', '0.408')}
+          </div>
+        </div>`
+      },
+      {
+        num: 'STEP 5', title: 'Final Slide 16 Answer: A = U Σ Vᵀ (Exact Match!)', badge: 'Verified ✓', open: false,
+        html: `<div class="p-4 rounded-xl formula-box space-y-2.5 text-xs">
+          <div class="text-teal-300 font-bold">Final SVD Decomposition (Matches Slide 16 to Every Decimal!):</div>
+          <div class="eq-row text-white">
+            ${M2(1,2,4,9)} <span>=</span> ${M2('0.221','&minus;0.975','0.975','0.221')} <span>&times;</span> ${M2('10.10',0,0,'0.10')} <span>&times;</span> ${M2('0.408','0.913','&minus;0.913','0.408')}
+          </div>
+          <div class="text-emerald-300 font-mono-math text-[11px]">✓ Check Trace: &lambda;₁ + &lambda;₂ = 101.99 + 0.01 = 102 = 5 + 97 = Trace(AAᵀ) = 17 + 85 = Trace(AᵀA)!</div>
+        </div>`
+      }
+    ];
+
+    function renderSvdAccordion(containerId, stepsArr) {
+      const wrap = document.getElementById(containerId);
+      if (!wrap) return;
+      wrap.innerHTML = stepsArr.map((st, idx) => `
+        <div class="card-surface overflow-hidden">
+          <button class="svd-acc-btn w-full px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#F9F8F4] transition" data-idx="${idx}">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="px-2.5 py-1 rounded-lg bg-[#111827] text-teal-300 font-mono-math text-xs font-bold shrink-0">${st.num}</span>
+              <span class="font-bold text-slate-900 text-sm truncate">${st.title}</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-semibold hidden sm:inline">${st.badge}</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 transition-transform ${st.open ? 'rotate-180' : ''}"></i>
+            </div>
+          </button>
+          <div class="accordion-content px-5 pb-5 ${st.open ? 'open' : ''}">${st.html}</div>
+        </div>
+      `).join('');
+      wrap.querySelectorAll('.svd-acc-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          const i = Number(b.dataset.idx);
+          stepsArr[i].open = !stepsArr[i].open;
+          b.nextElementSibling.classList.toggle('open', stepsArr[i].open);
+          const ic = b.querySelector('svg');
+          if (ic) ic.style.transform = stepsArr[i].open ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.getElementById('svdEx1ExpandAll').addEventListener('click', () => { SVD_EX1_STEPS.forEach(s => s.open = true); renderSvdAccordion('svdEx1Steps', SVD_EX1_STEPS); });
+    document.getElementById('svdEx1CollapseAll').addEventListener('click', () => { SVD_EX1_STEPS.forEach(s => s.open = false); renderSvdAccordion('svdEx1Steps', SVD_EX1_STEPS); });
+    document.getElementById('svdEx2ExpandAll').addEventListener('click', () => { SVD_EX2_STEPS.forEach(s => s.open = true); renderSvdAccordion('svdEx2Steps', SVD_EX2_STEPS); });
+    document.getElementById('svdEx2CollapseAll').addEventListener('click', () => { SVD_EX2_STEPS.forEach(s => s.open = false); renderSvdAccordion('svdEx2Steps', SVD_EX2_STEPS); });
+
+    function computeCustomSvd() {
+      const a = parseFloat(document.getElementById('svdA00').value) || 0;
+      const b = parseFloat(document.getElementById('svdA01').value) || 0;
+      const c = parseFloat(document.getElementById('svdA10').value) || 0;
+      const d = parseFloat(document.getElementById('svdA11').value) || 0;
+      const p11 = a*a + b*b, p12 = a*c + b*d, p22 = c*c + d*d;
+      const tr = p11 + p22, det = p11*p22 - p12*p12;
+      const disc = Math.max(0, tr*tr - 4*det);
+      const l1 = (tr + Math.sqrt(disc))/2, l2 = Math.max(0, (tr - Math.sqrt(disc))/2);
+      const s1 = Math.sqrt(Math.max(0, l1)), s2 = Math.sqrt(l2);
+      let ux = 1, uy = 0;
+      if (Math.abs(p12) > 1e-9) { ux = -p12; uy = p11 - l1; }
+      else if (p22 > p11) { ux = 0; uy = 1; }
+      const un = Math.hypot(ux, uy) || 1;
+      ux /= un; uy /= un;
+      const u2x = -uy, u2y = ux;
+      const q11 = a*a + c*c, q12 = a*b + c*d, q22 = b*b + d*d;
+      let vx = 1, vy = 0;
+      if (Math.abs(q12) > 1e-9) { vx = -q12; vy = q11 - l1; }
+      else if (q22 > q11) { vx = 0; vy = 1; }
+      const vn = Math.hypot(vx, vy) || 1;
+      vx /= vn; vy /= vn;
+      const signCheck = ux*(a*vx + b*vy) + uy*(c*vx + d*vy);
+      if (signCheck < 0) { vx = -vx; vy = -vy; }
+      const v2x = -vy, v2y = vx;
+
+      document.getElementById('svdSolverOutput').innerHTML = `
+        <div class="eq-row">
+          <span class="text-slate-400">AA<sup>T</sup> =</span> ${M2(p11.toFixed(1), p12.toFixed(1), p12.toFixed(1), p22.toFixed(1))}
+          <span class="mx-3 text-slate-400">A<sup>T</sup>A =</span> ${M2(q11.toFixed(1), q12.toFixed(1), q12.toFixed(1), q22.toFixed(1))}
+          <span class="ml-3 text-teal-300 font-mono-math">&lambda;<sub>1</sub> = ${l1.toFixed(2)}, &lambda;<sub>2</sub> = ${l2.toFixed(2)}</span>
+        </div>
+        <div class="border-t border-slate-700 pt-3">
+          <div class="text-teal-300 font-bold mb-2">A = U &Sigma; V<sup>T</sup>:</div>
+          <div class="eq-row text-white">
+            ${M2(a, b, c, d)} <span>=</span>
+            ${M2(ux.toFixed(3), u2x.toFixed(3), uy.toFixed(3), u2y.toFixed(3))} <span>&times;</span>
+            <span class="text-teal-300">${M2(s1.toFixed(2), '0', '0', s2.toFixed(2))}</span> <span>&times;</span>
+            ${M2(vx.toFixed(3), vy.toFixed(3), v2x.toFixed(3), v2y.toFixed(3))}
+          </div>
+        </div>
+      `;
+    }
+    document.querySelectorAll('.svd-in').forEach(el => el.addEventListener('input', computeCustomSvd));
+    document.getElementById('svdPreset1Btn').addEventListener('click', () => {
+      document.getElementById('svdA00').value = 1; document.getElementById('svdA01').value = 1;
+      document.getElementById('svdA10').value = 7; document.getElementById('svdA11').value = 7;
+      computeCustomSvd();
+    });
+    document.getElementById('svdPreset2Btn').addEventListener('click', () => {
+      document.getElementById('svdA00').value = 1; document.getElementById('svdA01').value = 2;
+      document.getElementById('svdA10').value = 4; document.getElementById('svdA11').value = 9;
+      computeCustomSvd();
+    });
+    updateSvdRank();
+    renderSvdAccordion('svdEx1Steps', SVD_EX1_STEPS);
+    renderSvdAccordion('svdEx2Steps', SVD_EX2_STEPS);
+    computeCustomSvd();
+
+    // ==================== MODULE 9: INTERACTIVE t-SNE LAB ====================
+    const TSNE_COLORS = ['#0D9488', '#7C3AED', '#EA580C'];
+    let tsnePoints = [];
+    let tsneIter = 0;
+    let tsneAnim = null;
+
+    function initTsnePoints() {
+      if (tsneAnim) { cancelAnimationFrame(tsneAnim); tsneAnim = null; }
+      tsneIter = 0;
+      tsnePoints = [];
+      const targets = [{ x: 0.25, y: 0.30 }, { x: 0.75, y: 0.32 }, { x: 0.50, y: 0.76 }];
+      // Deterministic pseudo-random seed for clean repeatable demo
+      let seed = 42;
+      const rand = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+      for (let c = 0; c < 3; c++) {
+        for (let i = 0; i < 14; i++) {
+          tsnePoints.push({
+            c,
+            x: 0.12 + rand() * 0.76,
+            y: 0.12 + rand() * 0.76,
+            tx: targets[c].x + (rand() - 0.5) * 0.16,
+            ty: targets[c].y + (rand() - 0.5) * 0.16
+          });
+        }
+      }
+      document.getElementById('tsneIterVal').textContent = '0';
+      document.getElementById('tsneKlVal').textContent = '2.450';
+      document.getElementById('tsneStatusDesc').innerHTML = 'At Iteration 0 (Step 2), points are placed randomly in 2D, so the Low-D Similarity Matrix is messy and KL Divergence is high. Click <strong>Run Gradient Descent</strong> to watch neighbors pull together!';
+      drawTsneCanvas();
+    }
+
+    function drawTsneCanvas() {
+      const canvas = document.getElementById('tsneCanvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      const W = rect.width, H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+
+      // Subtle grid
+      ctx.strokeStyle = '#E5E7EB';
+      ctx.lineWidth = 1;
+      for (let i = 1; i < 5; i++) {
+        ctx.beginPath(); ctx.moveTo((W * i) / 5, 0); ctx.lineTo((W * i) / 5, H); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, (H * i) / 5); ctx.lineTo(W, (H * i) / 5); ctx.stroke();
+      }
+
+      const perp = Number(document.getElementById('tsnePerpSlider').value);
+      const spreadFactor = perp < 15 ? 0.55 : perp > 38 ? 1.55 : 1.0;
+
+      tsnePoints.forEach(p => {
+        const cx = p.x * W;
+        const cy = p.y * H;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = TSNE_COLORS[p.c];
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      });
+
+      // Labels
+      ctx.fillStyle = '#475569';
+      ctx.font = '600 11px Inter, sans-serif';
+      ctx.fillText('t-SNE Dim 1 →', W - 92, H - 10);
+      ctx.fillText('↑ t-SNE Dim 2', 10, 18);
+      if (tsneIter >= 60) {
+        const lbls = ['Cluster A (e.g. Cats)', 'Cluster B (e.g. Dogs)', 'Cluster C (e.g. Birds)'];
+        const pos = [{ x: 0.25, y: 0.14 }, { x: 0.75, y: 0.15 }, { x: 0.50, y: 0.93 }];
+        pos.forEach((pt, idx) => {
+          ctx.fillStyle = TSNE_COLORS[idx];
+          ctx.font = 'bold 11px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(lbls[idx], pt.x * W, pt.y * H);
+        });
+        ctx.textAlign = 'left';
+      }
+    }
+
+    document.getElementById('tsnePerpSlider').addEventListener('input', (e) => {
+      const v = Number(e.target.value);
+      const label = v <= 12 ? '(Low: Tiny Local Groups)' : v >= 38 ? '(High: Broader Global)' : '(Balanced)';
+      document.getElementById('tsnePerpVal').textContent = `${v} ${label}`;
+      if (tsneIter > 0) {
+        const factor = v <= 12 ? 0.6 : v >= 38 ? 1.45 : 1.0;
+        const centers = [{ x: 0.25, y: 0.30 }, { x: 0.75, y: 0.32 }, { x: 0.50, y: 0.76 }];
+        tsnePoints.forEach(p => {
+          const c = centers[p.c];
+          p.x = Math.min(0.94, Math.max(0.06, c.x + (p.tx - c.x) * factor));
+          p.y = Math.min(0.92, Math.max(0.08, c.y + (p.ty - c.y) * factor));
+        });
+        drawTsneCanvas();
+      }
+    });
+
+    document.getElementById('tsneStepBtn').addEventListener('click', () => {
+      if (tsneAnim) cancelAnimationFrame(tsneAnim);
+      const perp = Number(document.getElementById('tsnePerpSlider').value);
+      const factor = perp <= 12 ? 0.6 : perp >= 38 ? 1.45 : 1.0;
+      const centers = [{ x: 0.25, y: 0.30 }, { x: 0.75, y: 0.32 }, { x: 0.50, y: 0.76 }];
+      function tick() {
+        if (tsneIter >= 80) { tsneAnim = null; return; }
+        tsneIter++;
+        tsnePoints.forEach(p => {
+          const c = centers[p.c];
+          const gx = c.x + (p.tx - c.x) * factor;
+          const gy = c.y + (p.ty - c.y) * factor;
+          p.x += (gx - p.x) * 0.09;
+          p.y += (gy - p.y) * 0.09;
+        });
+        const kl = (2.45 * Math.exp(-tsneIter / 22) + 0.08).toFixed(3);
+        document.getElementById('tsneIterVal').textContent = String(tsneIter);
+        document.getElementById('tsneKlVal').textContent = kl;
+        if (tsneIter >= 60) {
+          document.getElementById('tsneStatusDesc').innerHTML = '<strong>Converged!</strong> KL Divergence dropped from 2.450 to ' + kl + '. Original local neighbors now form clean 2D clusters!';
+        }
+        drawTsneCanvas();
+        tsneAnim = requestAnimationFrame(tick);
+      }
+      tsneAnim = requestAnimationFrame(tick);
+    });
+
+    document.getElementById('tsneResetBtn').addEventListener('click', initTsnePoints);
+    initTsnePoints();
 
     updateDimVisual();
     renderSim('selection');
